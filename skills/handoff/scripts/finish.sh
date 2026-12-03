@@ -1,8 +1,10 @@
 #!/bin/bash
-# Usage: finish.sh <handoff-doc-path> [session-id]
+# Usage: finish.sh <handoff-doc-path> [session-id] [auto-launch] [pending-ttl-min]
 # Registers the handoff for the next fresh session in this project and, in
 # iTerm2, opens a new tab with a fresh Claude Code session.
 
+CLAUDE_PLUGIN_OPTION_AUTO_LAUNCH="${3:-}"
+CLAUDE_PLUGIN_OPTION_PENDING_TTL_MIN="${4:-}"
 . "$(dirname "$0")/lib.sh"
 
 doc="$1"

@@ -5,14 +5,32 @@ HANDOFF_HOME="${HANDOFF_HOME:-$HOME/.claude/handoff}"
 STATE_DIR="$HANDOFF_HOME/state"
 PENDING_DIR="$HANDOFF_HOME/pending"
 
-# Defaults. Override in $HANDOFF_HOME/config.sh.
-THRESHOLD_TOKENS=500000            # context tokens at or above which a handoff is requested
+# Defaults, the same as userConfig in plugin.json.
+THRESHOLD_TOKENS=390000            # context tokens at or above which a handoff is requested
 PENDING_TTL_MIN=120                # a written handoff is offered to new sessions for this long
 AUTO_LAUNCH=1                      # 1 = open a new iTerm2 tab after writing the handoff
 DOCS_DIR="$HOME/.claude/handoffs"  # documents go in $DOCS_DIR/<project>/
 
-# shellcheck disable=SC1091
-[ -f "$HANDOFF_HOME/config.sh" ] && . "$HANDOFF_HOME/config.sh"
+# The plugin's settings. Claude Code exports the ones the user set to hooks as
+# CLAUDE_PLUGIN_OPTION_*; the skill's scripts get no such variables, so they set
+# them before sourcing this file, from arguments the skill fills in from
+# ${user_config.*}. A value that is empty or malformed keeps the default.
+case "$CLAUDE_PLUGIN_OPTION_THRESHOLD_TOKENS" in
+  ''|*[!0-9]*) ;;
+  *) THRESHOLD_TOKENS=$CLAUDE_PLUGIN_OPTION_THRESHOLD_TOKENS ;;
+esac
+case "$CLAUDE_PLUGIN_OPTION_PENDING_TTL_MIN" in
+  ''|*[!0-9]*) ;;
+  *) PENDING_TTL_MIN=$CLAUDE_PLUGIN_OPTION_PENDING_TTL_MIN ;;
+esac
+case "$CLAUDE_PLUGIN_OPTION_AUTO_LAUNCH" in
+  true|1) AUTO_LAUNCH=1 ;;
+  false|0) AUTO_LAUNCH=0 ;;
+esac
+case "$CLAUDE_PLUGIN_OPTION_DOCS_DIR" in
+  '~'|'~/'*) DOCS_DIR="$HOME${CLAUDE_PLUGIN_OPTION_DOCS_DIR#\~}" ;;
+  /*) DOCS_DIR=$CLAUDE_PLUGIN_OPTION_DOCS_DIR ;;
+esac
 
 mkdir -p "$STATE_DIR" "$PENDING_DIR"
 

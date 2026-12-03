@@ -24,7 +24,7 @@ Extra note from the user, if any: $ARGUMENTS
 1. Pick a 2 to 4 word slug for the task (for example `token-migration-retry`) and run:
 
    ```
-   ${CLAUDE_SKILL_DIR}/scripts/new-handoff.sh <slug>
+   ${CLAUDE_SKILL_DIR}/scripts/new-handoff.sh <slug> "${user_config.docs_dir}"
    ```
 
    It prints `HANDOFF_PATH=...` and a git snapshot. Use that exact path.
@@ -34,7 +34,7 @@ Extra note from the user, if any: $ARGUMENTS
 3. Register it and launch the next session:
 
    ```
-   ${CLAUDE_SKILL_DIR}/scripts/finish.sh "<HANDOFF_PATH>" "${CLAUDE_SESSION_ID}"
+   ${CLAUDE_SKILL_DIR}/scripts/finish.sh "<HANDOFF_PATH>" "${CLAUDE_SESSION_ID}" "${user_config.auto_launch}" "${user_config.pending_ttl_min}"
    ```
 
 4. Tell the user, in three lines or fewer: the document path, and what happens

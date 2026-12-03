@@ -55,22 +55,26 @@ last API call), so no status line is needed.
 
 ## Settings
 
-Create `~/.claude/handoff/config.sh` to change any of these:
+Change these in `/plugin` (Installed tab, handoff, Configure), with
+`/plugin configure handoff@claude-handoff`, or in `/config`:
 
-```bash
-THRESHOLD_TOKENS=500000            # context tokens that trigger a handoff
-PENDING_TTL_MIN=120                # minutes a handoff waits for a new session
-AUTO_LAUNCH=1                      # 0 = never open a tab, always use /clear
-DOCS_DIR="$HOME/.claude/handoffs"  # documents go in $DOCS_DIR/<project>/
-```
+| Setting | Default | What it does |
+|---|---|---|
+| Handoff threshold (tokens) | `390000` | Context tokens that trigger a handoff |
+| Handoff wait (minutes) | `120` | How long a written handoff waits for a new session |
+| Open a new iTerm2 tab | on | Off = never open a tab, always use `/clear` |
+| Handoff documents folder | `~/.claude/handoffs` | Documents go in `<folder>/<project>/`; an absolute path or one starting with `~/` |
 
-Use `$HOME` in paths, not a quoted `~`. The default threshold suits 1M-token
-context windows. On a 200k window it is never reached, so set it to around
-`150000` there.
+The default threshold sits just under 400k, where Claude Code suggests
+auto-compacting a 1M-token context, so the handoff runs before compaction does.
+On a 200k window it is never reached, so set it to around `150000` there.
+
+Version 0.1 read these from `~/.claude/handoff/config.sh`. That file is no
+longer read: copy any values you changed there into the plugin settings.
 
 ## Where things go
 
-- Handoff documents: `$DOCS_DIR/<project>/<date>-<slug>.md`, where `<project>`
+- Handoff documents: `<documents folder>/<project>/<date>-<slug>.md`, where `<project>`
   is the git repo's folder name (each git worktree gets its own).
 - Session markers and pending handoffs: `~/.claude/handoff/state/` and
   `~/.claude/handoff/pending/`.
@@ -92,5 +96,5 @@ context windows. On a 200k window it is never reached, so set it to around
 /plugin uninstall handoff
 ```
 
-This leaves `~/.claude/handoff/` (settings and markers) and your handoff
+This leaves `~/.claude/handoff/` (session markers) and your handoff
 documents in place; delete them by hand if you want them gone.

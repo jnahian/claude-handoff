@@ -1,8 +1,9 @@
 #!/bin/bash
-# Usage: new-handoff.sh <short-slug>
+# Usage: new-handoff.sh <short-slug> [docs-dir]
 # Prints the path to write the handoff document to, plus a git snapshot.
-# Documents go in $DOCS_DIR/<project>/ (set in config.sh, default ~/.claude/handoffs).
+# Documents go in <docs-dir>/<project>/ (the docs_dir setting, default ~/.claude/handoffs).
 
+CLAUDE_PLUGIN_OPTION_DOCS_DIR="${2:-}"
 . "$(dirname "$0")/lib.sh"
 
 slug=$(printf '%s' "${1:-session}" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-*//; s/-*$//' | cut -c1-40)
