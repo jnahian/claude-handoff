@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.png" alt="handoff plugin icon" width="128">
+
 # handoff
 
 A Claude Code plugin that hands a long session to a fresh one. When the context
